@@ -1,0 +1,434 @@
+// ============================================
+// 通用样式类
+// ============================================
+
+@use './variables.scss' as *;
+
+// 容器
+.container {
+  width: 100%;
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+  
+  @include respond-to(md) {
+    padding: 0 $spacing-sm;
+  }
+  
+  @include respond-to(sm) {
+    padding: 0 $spacing-xs;
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 $container-padding;
+  
+  @include respond-to(md) {
+    padding: 0 $spacing-sm;
+  }
+  
+  @include respond-to(sm) {
+    padding: 0 $spacing-xs;
+  }
+}
+
+// 区块样式
+.section {
+  margin-bottom: $spacing-lg;
+  
+  &-header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-sm;
+    border-bottom: 2px solid $jd-red;
+    
+    .title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+      
+      .icon {
+        margin-right: $spacing-sm;
+        color: $jd-red;
+      }
+    }
+    
+    .more {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      
+      &:hover {
+        color: $jd-red;
+      }
+    }
+  }
+}
+
+// 卡片样式
+.card {
+  @include card-style;
+  padding: $spacing-md;
+  
+  &-header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid $border-light;
+  }
+  
+  &-body {
+    // 默认无样式
+  }
+  
+  &-footer {
+    margin-top: $spacing-md;
+    padding-top: $spacing-sm;
+    border-top: 1px solid $border-light;
+  }
+}
+
+// 按钮样式
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-md;
+  transition: all $transition-fast;
+  cursor: pointer;
+  
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  // 主要按钮
+  &-primary {
+    background: $jd-red;
+    color: $color-white;
+    
+    &:hover:not(:disabled) {
+      background: $jd-red-dark;
+    }
+    
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+  }
+  
+  // 次要按钮
+  &-secondary {
+    background: $bg-white;
+    color: $color-text-primary;
+    border: 1px solid $border-medium;
+    
+    &:hover:not(:disabled) {
+      border-color: $jd-red;
+      color: $jd-red;
+    }
+  }
+  
+  // 文字按钮
+  &-text {
+    background: transparent;
+    color: $jd-red;
+    padding: $spacing-xs $spacing-sm;
+    
+    &:hover:not(:disabled) {
+      background: rgba($jd-red, 0.1);
+    }
+  }
+  
+  // 按钮尺寸
+  &-sm {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+  }
+  
+  &-lg {
+    padding: $spacing-md $spacing-lg;
+    font-size: $font-size-md;
+  }
+  
+  // Loading状态
+  &.is-loading {
+    pointer-events: none;
+    
+    .btn-text {
+      opacity: 0;
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: btn-spin 0.6s linear infinite;
+    }
+  }
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 标签样式
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px $spacing-sm;
+  font-size: $font-size-xs;
+  border-radius: $radius-sm;
+  
+  &-red {
+    background: rgba($jd-red, 0.1);
+    color: $jd-red;
+    border: 1px solid $jd-red;
+  }
+  
+  &-orange {
+    background: rgba($jd-orange, 0.1);
+    color: $jd-orange;
+    border: 1px solid $jd-orange;
+  }
+  
+  &-gold {
+    background: linear-gradient(135deg, #ffd700, #ffb700);
+    color: #8b4513;
+  }
+}
+
+// 价格样式
+.price {
+  color: $jd-red;
+  font-weight: $font-weight-bold;
+  
+  &-symbol {
+    font-size: $font-size-sm;
+  }
+  
+  &-integer {
+    font-size: $font-size-xl;
+  }
+  
+  &-decimal {
+    font-size: $font-size-sm;
+  }
+  
+  &-original {
+    color: $color-text-placeholder;
+    font-weight: $font-weight-normal;
+    font-size: $font-size-sm;
+    text-decoration: line-through;
+    margin-left: $spacing-sm;
+  }
+}
+
+// 文字工具类
+.text {
+  &-center { text-align: center; }
+  &-left { text-align: left; }
+  &-right { text-align: right; }
+  
+  &-primary { color: $color-text-primary; }
+  &-secondary { color: $color-text-secondary; }
+  &-placeholder { color: $color-text-placeholder; }
+  &-red { color: $jd-red; }
+  &-orange { color: $jd-orange; }
+  
+  &-ellipsis { @include ellipsis(1); }
+  &-ellipsis-2 { @include ellipsis(2); }
+  &-ellipsis-3 { @include ellipsis(3); }
+}
+
+// Flex工具类
+.flex {
+  display: flex;
+  
+  &-center { @include flex-center; }
+  &-between { @include flex-between; }
+  &-wrap { flex-wrap: wrap; }
+  &-column { flex-direction: column; }
+  
+  &-1 { flex: 1; }
+  &-auto { flex: auto; }
+  &-none { flex: none; }
+}
+
+// 间距工具类
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+
+.ml-sm { margin-left: $spacing-sm; }
+.ml-md { margin-left: $spacing-md; }
+
+.mr-sm { margin-right: $spacing-sm; }
+.mr-md { margin-right: $spacing-md; }
+
+.pt-sm { padding-top: $spacing-sm; }
+.pt-md { padding-top: $spacing-md; }
+
+.pb-sm { padding-bottom: $spacing-sm; }
+.pb-md { padding-bottom: $spacing-md; }
+
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+
+// 动画类
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-normal;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all $transition-normal;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+// ============================================
+// 图片懒加载样式
+// ============================================
+.lazy-img {
+  transition: opacity 0.3s ease;
+  
+  &.lazy-loading {
+    opacity: 0.6;
+    filter: blur(2px);
+  }
+  
+  &.lazy-loaded {
+    opacity: 1;
+    filter: none;
+  }
+  
+  &.lazy-error {
+    opacity: 0.5;
+  }
+}
+
+// 图片加载占位背景
+img[data-src] {
+  background: linear-gradient(
+    90deg,
+    #f5f5f5 25%,
+    #e8e8e8 50%,
+    #f5f5f5 75%
+  );
+  background-size: 200% 100%;
+  animation: img-loading 1.5s infinite;
+}
+
+@keyframes img-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// ============================================
+// 无障碍辅助样式
+// ============================================
+
+// 视觉隐藏但屏幕阅读器可读
+.visually-hidden,
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// 仅在聚焦时显示（跳过链接等）
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// 跳过导航链接
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: $jd-red;
+  color: $color-white;
+  padding: $spacing-sm $spacing-md;
+  z-index: $z-index-fixed + 1;
+  text-decoration: none;
+  font-weight: $font-weight-medium;
+  transition: top 0.2s ease;
+
+  &:focus {
+    top: 0;
+  }
+}
+
+// 焦点样式增强
+:focus-visible {
+  outline: 2px solid $jd-red;
+  outline-offset: 2px;
+}
+
+// 减少动画（尊重用户偏好）
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// 高对比度模式支持
+@media (prefers-contrast: high) {
+  .product-card,
+  .brand-card,
+  .category-item {
+    border: 2px solid currentColor;
+  }
+  
+  a:focus,
+  button:focus {
+    outline: 3px solid currentColor;
+  }
+}
